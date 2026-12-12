@@ -1,3 +1,5 @@
+import java.util.Comparator;
+
 class PeopleRecord{
     private String name;
     private String surname;
@@ -5,9 +7,11 @@ class PeopleRecord{
     private String address;
     private String city;
     private String state;
+    private String zip;
     private String phone;
     private String email;
     private String website;
+    private String birthday;
     //constructor class will starts here
     PeopleRecord(String name, String surname, String work, String address, String city, String state, String phone, String email, String website){
         this.name = name;
@@ -15,10 +19,18 @@ class PeopleRecord{
         this.work = work;
         this.address = address;
         this.city = city;
+        this.zip = zip;
         this.state = state;
         this.phone = phone;
         this.email = email;
         this.website = website;
+        this.birthday = birthday;  
+    }
+class PeopleRecordComparator implements Comparator<PeopleRecord>{
+    @Override    
+    public int compare(PeopleRecord p1, PeopleRecord p2){
+            return p1.compareTo(p2);
+        }
     }
     //getters class will starts here 
     public String getName(){
