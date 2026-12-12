@@ -1,4 +1,8 @@
 import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.File;
+
+
 class MyBST {
     
     //BST root word 
@@ -118,4 +122,3 @@ private void inOrder(PeopleRecord currNode, ArrayList<PeopleRecord> records){
     records.add(currNode);
     inOrder(currNode.right, records);
 }
-}  
