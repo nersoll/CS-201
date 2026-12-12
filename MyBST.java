@@ -71,4 +71,32 @@ class MyBST {
             searchRec(currNode.right, name, surname, found);
         }
     }
+    //counting total of nodes
+private int countNodes(PeopleRecord currNode){
+    if(currNode == null){
+        return 0;
+    }
+
+    return 1 + countNodes(currNode.left) + countNodes(currNode.right);
+}
+
+//finding the height of the tree
+private int height(PeopleRecord currNode){
+    if(currNode == null){
+        return -1;
+    }
+
+    int leftHeight = height(currNode.left);
+    int rightHeight = height(currNode.right);
+
+    return 1 + Math.max(leftHeight, rightHeight);
+}
+
+//total nodes and height of the tree
+public int[] getInfo(){
+    int totalNodes = countNodes(firstWord);
+    int treeHeight = height(firstWord);
+
+    return new int[]{totalNodes, treeHeight};
+}
 }  
