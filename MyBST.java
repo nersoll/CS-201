@@ -99,4 +99,23 @@ public int[] getInfo(){
 
     return new int[]{totalNodes, treeHeight};
 }
+// getting all records from the tree
+public ArrayList<PeopleRecord> getAllRecords(){
+    ArrayList<PeopleRecord> records = new ArrayList<>();
+
+    inOrder(firstWord, records);
+
+    return records;
+}
+
+//inOrder traversal method
+private void inOrder(PeopleRecord currNode, ArrayList<PeopleRecord> records){
+    if(currNode == null){
+        return;
+    }
+
+    inOrder(currNode.left, records);
+    records.add(currNode);
+    inOrder(currNode.right, records);
+}
 }  
