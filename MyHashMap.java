@@ -8,7 +8,7 @@ can still work for other elements
 lowky it is crucial for the quadratic probing, so I don't know
 why in our Compsci course this approach wasn't handled properly.
  */
-class MyHashmap<K, V>{
+class MyHashMap<K, V>{
     
     private static class Entry<K, V> {
         K key;
@@ -39,7 +39,7 @@ class MyHashmap<K, V>{
         return capacity;
     }
     //constructor
-    public MyHashmap() {
+    public MyHashMap() {
         capacity = IN_CAPACITY;
         table = newHashTable(capacity);
         size = 0;
