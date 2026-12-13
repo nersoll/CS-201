@@ -169,7 +169,7 @@ public class DatabaseProcessing {
         System.out.println("\n--- MyHashmap ---");
         MyHashMap<String, Integer> map = new MyHashMap<>();
         for (int i = 0; i < 100; i++) {
-            map.put("key" + i, i);    // 100 keys -> collisions and resizing
+            map.put("key" + i, i);  
         }
         map.put("key5", 555);
         map.delete("key3");
