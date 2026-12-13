@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 import java.util.Comparator;
-class MyHeap<PeopleRecord> {
+class MyHeap {
     private ArrayList<PeopleRecord> data = new ArrayList<>();
 
     int size() { return data.size(); }
