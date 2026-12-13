@@ -35,11 +35,12 @@ class PeopleRecord{
         this.phone2 = phone2;
         this.county = county;
     }   
-    class PeopleRecordComparator implements Comparator<PeopleRecord>{
-        @Override    
-        public int compare(PeopleRecord p1, PeopleRecord p2){
-                return p1.compareTo(p2);
-            }
+    //BONUS: (used lambda expression to sort by birthday) 
+    static Comparator<PeopleRecord> BY_BIRTHDAY = (a, b) -> a.dateKey().compareTo(b.dateKey());
+    //changed the order to year, month, day to sort by birthday
+    String dateKey(){
+        String[] d = birthday.split("/");
+        return d[2] + d[0] + d[1];
     }
     //getters class will starts here 
     public String getName(){
