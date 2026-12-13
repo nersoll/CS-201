@@ -1,10 +1,8 @@
 import java.util.ArrayList;
-import java.util.Scanner;
-import java.util.File;
 
 
 class MyBST {
-    
+
     //BST root word 
     private PeopleRecord firstWord;
 
@@ -16,7 +14,7 @@ class MyBST {
 
     //insert method will starts here
     public void insert(PeopleRecord record){
-        
+
         if(firstWord == null){
             firstWord = record;
         } else {
@@ -36,7 +34,7 @@ class MyBST {
                 insertRec(currNode.left, key); //if not then call insertRec one more time 
             }
 
-            
+
             //if not then call insertRec one more time 
         } else {
             //check if the right node is null
@@ -49,14 +47,14 @@ class MyBST {
 
         }
     }
-    public ArrayList<PeopleRecord> search(String name, Strung surname){
+    public ArrayList<PeopleRecord> search(String name, String surname){
         ArrayList<PeopleRecord> found = new ArrayList<>();
 
-        searchRec(firstWord, name, surnmame, found);
+        searchRec(firstWord, name, surname, found);
         return found;
     }
     private void searchRec(PeopleRecord currNode, String name, String surname, ArrayList<PeopleRecord> found){
-        
+
         if(currNode == null){//to stop the program from crashing if the name is not found
             return;
         }
@@ -121,4 +119,5 @@ private void inOrder(PeopleRecord currNode, ArrayList<PeopleRecord> records){
     inOrder(currNode.left, records);
     records.add(currNode);
     inOrder(currNode.right, records);
+}
 }
