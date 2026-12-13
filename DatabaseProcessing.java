@@ -22,9 +22,9 @@ public class DatabaseProcessing {
         }
         //creating a new PeopleRecord object and inserting it into the BST
         PeopleRecord record = new PeopleRecord(
-            dataNum[0], dataNum[1], dataNum[2], 
-            dataNum[3], dataNum[4], dataNum[5], 
-            dataNum[6], dataNum[7], dataNum[8], 
+            dataNum[0], dataNum[1], dataNum[2],
+            dataNum[3], dataNum[4], dataNum[5],
+            dataNum[6], dataNum[7], dataNum[8],
             dataNum[9], dataNum[10], dataNum[11], dataNum[12]
         );
         bst.insert(record);
@@ -57,6 +57,58 @@ public class DatabaseProcessing {
         return sortedRecords;
     }
 
+    public ArrayList<String> getMostFrequentWords(int count, int len)
+            throws ShortLengthException{
+
+        if(len < 3){
+            System.out.println("Length must be at least 3");
+            throw new ShortLengthException("Length must be at least 3");
+        }
+        //myhashmap to store the words and their frequencies
+        MyHashmap<String, Integer> map = new MyHashmap<>();
+        //get all records from the BST
+        ArrayList<PeopleRecord> records = bst.getAllRecords();
+        ArrayList<String> words = new ArrayList<>();
+        ArrayList<String> result = new ArrayList<>();
+        //this for loop will go through all the records and get the words from the name, surname, work, address, city, county, state fields
+        for(int i = 0; i < records.size(); i++){
+            PeopleRecord record = records.get(i);
+            //declare an array of strings to hold the fields we want to check for words
+            String[] fields = {
+                record.getName(),
+                record.getSurname(),
+                record.getWork(),
+                record.getAddress(),
+                record.getCity(),
+                record.getCounty(),
+                record.getState()
+            };
+            //should work now with the new fields added to the PeopleRecord class
+            for(int j = 0; j < fields.length; j++){
+                String[] word = fields[j].toLowerCase().split("[^a-z]+");
+                //this for loop will go through all the words in the fields and add them to the hashmap if they are at least len characters long
+                for(int k = 0; k < word.length; k++){
+                    if(word[k].length() >= len){//this if statement will check if the word is at least len characters long
+
+                        Integer frequency = map.get(word[k]);
+                        //and this if statement will check if the word is already in the hashmap and if it is it will increment the frequency by 1
+                        if(frequency == null){
+                            map.put(word[k], 1);
+                            words.add(word[k]);
+                        } else {
+                            map.put(word[k], frequency + 1);
+                        }
+                    }
+                }
+            }
+        }
+
+        //goal is to find the most frequent words
+        //we need to select the top count words and their frequencies
+
+        return result;
+    }
+    //this one supposed to be the main method but it is not working for some reason
     public static void main(String[] args) throws Exception {
         DatabaseProcessing db = new DatabaseProcessing();
         db.loadData("people.txt");
