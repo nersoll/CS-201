@@ -75,30 +75,29 @@ class PeopleRecord{
     }
 }
 
-class MyHeap<T> {
-    private ArrayList<T> data = new ArrayList<>();
-
+class MyHeap<PeopleRecord> {
+    private ArrayList<PeopleRecord> data = new ArrayList<>();
 
     int size() { return data.size(); }
     boolean isEmpty() { return data.isEmpty(); }
 
-    T peek() {
+    PeopleRecord peek() {
         if (data.isEmpty()) {
             throw new IllegalStateException("Heap is empty");
         }
         return data.get(0);
     }
 
-    void insert(T item) {
+    void insert(PeopleRecord item) {
         data.add(item);
         siftUp(data.size() - 1);
     }
 
-    T remove() {
+    PeopleRecord remove() {
         if (data.isEmpty()) {
             throw new IllegalStateException("Heap is empty");
         }
-        T root = data.get(0);
+        PeopleRecord root = data.get(0);
         if (data.size() == 1) {
             data.remove(0);
         } else {
@@ -110,20 +109,62 @@ class MyHeap<T> {
     }
 
     private void siftUp(int i) {
-        // TODO: while i > 0 and data[i] comes before data[parent]: swap, i = parent
-    }
-
-    private void siftDown(int i) {
-        // TODO: find the "smaller" child (check that the right child exists!)
-        // if that child comes before data[i]: swap, continue; else stop
+        while(i > 0){
+            int p = (i - 1) / 2;
+            if(data.get(i).compareTo(data.get(p)) < 0){
+                swap(i, p);
+                i = p;
+            } else {
+                break;
+            }
+        }
     }
 
     private void swap(int i, int j) {
-        // TODO: use data.set(...)
+        PeopleRecord tmp = data.get(i);
+        data.set(i, data.get(j));
+        data.set(j, tmp);
+    }
+    private void siftDown(int i){
+        int lChild = i*2 + 1;
+        int rChild = i * 2 + 2;
+        int smallest = i;
+        if(lChild < data.size() && data.get(lChild).compareTo(data.get(smallest)) < 0){
+            smallest = lChild;
+        }
+        if(rChild < data.size() && data.get(rChild).compareTo(data.get(smallest)) < 0){
+            smallest = rChild;
+        }
+        if(smallest != i){
+            swap(i, smallest);
+            siftDown(smallest);
+        }
     }
 }
 
-class MyHashmap {
+class MyHashmap<PeopleRecord> {
+    private ArrayList<PeopleRecord> data = new ArrayList<>();
+
+    int size() { return data.size(); }
+    boolean isEmpty() { return data.isEmpty(); }
+
+    void put(PeopleRecord item) {
+        data.add(item);
+    }
+
+    PeopleRecord get(int index) {
+        if (index < 0 || index >= data.size()) {
+            throw new IndexOutOfBoundsException("Index out of bounds");
+        }
+        return data.get(index);
+    }
+
+    void remove(int index) {
+        if (index < 0 || index >= data.size()) {
+            throw new IndexOutOfBoundsException("Index out of bounds");
+        }
+        data.remove(index);
+    }
 
 }
 
