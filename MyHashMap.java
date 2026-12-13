@@ -14,14 +14,46 @@ class MyHashmap<K, V>{
     }
 
     private ArrayList<Entry<K, V>> table;
-    private int capacity;
-    private int size;
     private int used;
+    private int size;
+    private int capacity;
 
     private static final int IN_CAPACITY = 11;
 
-    int size(){ return data.size(); }
-    boolean isEmpty(){ return data.isEmpty(); }
+    int size(){
+        return size;
+    }
+    boolean isEmpty(){
+        return size == 0;
+    }
+    int capacity(){
+        return capacity;
+    }
+
+    public MyHashmap() {
+        capacity = IN_CAPACITY;
+        table = newHashTable(capacity);
+        size = 0;
+        used = 0;
+    }
+    private ArrayList<Entry<K, V>> newHashTable(int c) {
+        ArrayList<Entry<K, V>> t = new ArrayList<>(c);
+        for (int i = 0; i < c; i++) {
+            t.add(null);
+        }
+        return t;
+    }
+    
+    static int myHash(String s) {
+        int code = 0;
+        for (int i = 0; i < s.length(); i++) {
+            code = 31 * code + s.charAt(i);
+        }
+        return code;
+    }
+    private int hash(int key){
+        return key % size();
+    }
 
     void put(PeopleRecord item){
         data.add(item);
@@ -41,9 +73,7 @@ class MyHashmap<K, V>{
         data.remove(index);
     }
 
-    private int hash(int key){
-        return key % data.size();
-    }
+
     private int QuadraticProbing(int k, int i){
         return (k + i*i) % data.size();
     }
