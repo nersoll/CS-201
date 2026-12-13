@@ -1,6 +1,15 @@
 import java.util.ArrayList;
+import java.util.Comparator;
 class MyHeap {
     private ArrayList<PeopleRecord> data = new ArrayList<>();
+    
+
+    //BONUS part
+    // by default ordering recordws by name
+    private Comparator<PeopleRecord> order = (a, b) -> a.compareTo(b);
+    MyHeap() {}
+    // sorting by birthday
+    MyHeap(Comparator<PeopleRecord> order) { this.order = order; }
 
     int size() { return data.size(); }
     boolean isEmpty() { return data.isEmpty(); }
@@ -35,7 +44,7 @@ class MyHeap {
     private void siftUp(int i) {
         while(i > 0){
             int p = (i - 1) / 2;
-            if(data.get(i).compareTo(data.get(p)) < 0){
+            if(order.compare(data.get(i), data.get(p)) < 0){
                 swap(i, p);
                 i = p;
             } else {
@@ -53,10 +62,10 @@ class MyHeap {
         int lChild = i*2 + 1;
         int rChild = i * 2 + 2;
         int smallest = i;
-        if(lChild < data.size() && data.get(lChild).compareTo(data.get(smallest)) < 0){
+        if(lChild < data.size() && order.compare(data.get(lChild), data.get(smallest)) < 0){
             smallest = lChild;
         }
-        if(rChild < data.size() && data.get(rChild).compareTo(data.get(smallest)) < 0){
+        if(rChild < data.size() && order.compare(data.get(rChild), data.get(smallest)) < 0){
             smallest = rChild;
         }
         if(smallest != i){
