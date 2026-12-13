@@ -38,6 +38,7 @@ public class DatabaseProcessing {
     }
 
     //heap sort
+    //Reference: L5-5 Heap, PriorityQueue, slide 28
     public ArrayList<PeopleRecord> sort(){
         ArrayList<PeopleRecord> records = bst.getAllRecords();
         ArrayList<PeopleRecord> sortedRecords = new ArrayList<>();
@@ -130,5 +131,13 @@ public class DatabaseProcessing {
         for (PeopleRecord record : results) {
             System.out.println(record.getName() + " " + record.getSurname());
         }
+
+        //repeatedly remove items in sorted order
+        while(!heap.isEmpty()){
+            sortedRecords.add(heap.remove());
+        }
+
+        return sortedRecords;
     }
+}
 }
