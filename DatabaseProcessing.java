@@ -58,11 +58,10 @@ public class DatabaseProcessing {
         return srRecords;
     }
 
-    public ArrayList<String> getMostFrequentWords(int count, int len){
+    public ArrayList<String> getMostFrequentWords(int count, int len) throws ShortLengthException {
 
             if(len < 3){
-                System.out.println("Length must be at least 3");
-                return new ArrayList<>();
+                throw new ShortLengthException("Length must be at least 3");
             }
             //myhashmap to store the words and their frequencies
             MyHashMap<String, Integer> map = new MyHashMap<>();
@@ -138,7 +137,7 @@ public class DatabaseProcessing {
         // search for several cases and check the size of the returned arraylist
         System.out.println("\n--- search ---");
         System.out.println("James Butt: " + db.search("James", "Butt").size() + " = 1?");
-        System.out.println("Mina Amigon: " + db.search("Mina", "Amigon").size() + " = 1?");
+        System.out.println("Minna Amigon: " + db.search("Mina", "Amigon").size() + " = 1?");
         System.out.println("John Doe: " + db.search("John", "Doe").size() + " = 0?");
 
         // Sort records and print top 5
@@ -158,6 +157,13 @@ public class DatabaseProcessing {
         // getMostFrequentWords + exception
         System.out.println("\n--- getMostFrequentWords(10, 4) ---");
         System.out.println(db.getMostFrequentWords(10, 4));
+        
+        try {
+            db.getMostFrequentWords(10, 2);
+            System.out.println("ShortLengthException thrown: false");
+        } catch (ShortLengthException e) {
+            System.out.println("ShortLengthException thrown: true (" + e.getMessage() + ")");
+        }
 
         // MyHashmap tests
         System.out.println("\n--- MyHashmap ---");
