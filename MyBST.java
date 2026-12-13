@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.File;
+import java.io.File;
 
 
 class MyBST {
@@ -49,10 +49,10 @@ class MyBST {
 
         }
     }
-    public ArrayList<PeopleRecord> search(String name, Strung surname){
+    public ArrayList<PeopleRecord> search(String name, String surname){
         ArrayList<PeopleRecord> found = new ArrayList<>();
 
-        searchRec(firstWord, name, surnmame, found);
+        searchRec(firstWord, name, surname, found);
         return found;
     }
     private void searchRec(PeopleRecord currNode, String name, String surname, ArrayList<PeopleRecord> found){
@@ -121,4 +121,5 @@ private void inOrder(PeopleRecord currNode, ArrayList<PeopleRecord> records){
     inOrder(currNode.left, records);
     records.add(currNode);
     inOrder(currNode.right, records);
+}
 }
