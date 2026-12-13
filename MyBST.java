@@ -121,6 +121,8 @@ private void inOrder(PeopleRecord currNode, ArrayList<PeopleRecord> records){
 }
     //BONUS: used overloading to print the tree sideways
     //used small version without depth argument to call it easier
+    //WARNING: this method will print the tree from left to right, 
+    // so you need to turn your head left to see it properly
     public void printTree(int mDep){
         printTree(firstWord, 0, mDep);
     }
