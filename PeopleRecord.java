@@ -14,8 +14,13 @@ class PeopleRecord{
     private String birthday;
     private String county;
     private String phone2;
+
+
+    //left and right child
+    PeopleRecord left;
+    PeopleRecord right;
     //constructor class will starts here
-    PeopleRecord(String name, String surname, String work, String address, String city, String state, String phone, String email, String website){
+    PeopleRecord(String name, String surname, String work, String address, String city, String county, String state, String zip, String phone, String phone2 String email, String website, String birthday){
         this.name = name;
         this.surname = surname;
         this.work = work;
