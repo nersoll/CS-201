@@ -41,7 +41,7 @@ public class DatabaseProcessing {
     //Reference: L5-5 Heap, PriorityQueue, slide 28
     public ArrayList<PeopleRecord> sort(){
         ArrayList<PeopleRecord> records = bst.getAllRecords();
-        ArrayList<PeopleRecord> sortedRecords = new ArrayList<>();
+        ArrayList<PeopleRecord> srRecords = new ArrayList<>();
 
         MyHeap heap = new MyHeap();
 
@@ -50,58 +50,57 @@ public class DatabaseProcessing {
             heap.insert(records.get(i));
         }
 
-        //repeatedly remove items in sorted order
+        //repeatedly remove items in sr order
         while(!heap.isEmpty()){
-            sortedRecords.add(heap.remove());
+            srRecords.add(heap.remove());
         }
 
-        return sortedRecords;
+        return srRecords;
     }
 
-    public ArrayList<String> getMostFrequentWords(int count, int len)
-            throws ShortLengthException{
+    public ArrayList<String> getMostFrequentWords(int count, int len) throws ShortLengthException {
 
-        if(len < 3){
-            System.out.println("Length must be at least 3");
-            throw new ShortLengthException("Length must be at least 3");
-        }
-        //myhashmap to store the words and their frequencies
-        MyHashmap<String, Integer> map = new MyHashmap<>();
-        //get all records from the BST
-        ArrayList<PeopleRecord> records = bst.getAllRecords();
-        ArrayList<String> words = new ArrayList<>();
-        ArrayList<String> result = new ArrayList<>();
-        //this for loop will go through all the records and get the words from the name, surname, work, address, city, county, state fields
-        for(int i = 0; i < records.size(); i++){
-            PeopleRecord record = records.get(i);
-            //declare an array of strings to hold the fields we want to check for words
-            String[] fields = {
-                record.getName(),
-                record.getSurname(),
-                record.getWork(),
-                record.getAddress(),
-                record.getCity(),
-                record.getCounty(),
-                record.getState()
-            };
-            //should work now with the new fields added to the PeopleRecord class
-            for(int j = 0; j < fields.length; j++){
-                String[] word = fields[j].toLowerCase().split("[^a-z]+");
-                //this for loop will go through all the words in the fields and add them to the hashmap if they are at least len characters long
-                for(int k = 0; k < word.length; k++){
-                    if(word[k].length() >= len){//this if statement will check if the word is at least len characters long
+            if(len < 3){
+                throw new ShortLengthException("Length must be at least 3");
+            }
+            //myhashmap to store the words and their frequencies
+            MyHashMap<String, Integer> map = new MyHashMap<>();
+            //get all records from the BST
+            ArrayList<PeopleRecord> records = bst.getAllRecords();
+            ArrayList<String> words = new ArrayList<>();
+            ArrayList<String> result = new ArrayList<>();
+            //this for loop will go through all the records and get the words from the name, surname, work, address, city, county, state fields
+            for(int i = 0; i < records.size(); i++){
+                PeopleRecord record = records.get(i);
+                //declare an array of strings to hold the fields we want to check for words
+                String[] fields = {
+                    record.getName(),
+                    record.getSurname(),
+                    record.getWork(),
+                    record.getAddress(),
+                    record.getCity(),
+                    record.getCounty(),
+                    record.getState()
+                };
+                //should work now with the new fields added to the PeopleRecord class
+                for(int j = 0; j < fields.length; j++){
+                    String[] word = fields[j].toLowerCase().split("[^a-z]+");
+                    //this for loop will go through all the words in the fields and add them to the hashmap if they are at least len characters long
+                    for(int k = 0; k < word.length; k++){
+                        if(word[k].length() >= len){//this if statement will check if the word is at least len characters long
 
-                        Integer frequency = map.get(word[k]);
-                        //and this if statement will check if the word is already in the hashmap and if it is it will increment the frequency by 1
-                        if(frequency == null){
-                            map.put(word[k], 1);
-                            words.add(word[k]);
-                        } else {
-                            map.put(word[k], frequency + 1);
+                            Integer frequency = map.get(word[k]);
+                            //and this if statement will check if the word is already in the hashmap and if it is it will increment the frequency by 1
+                            if(frequency == null){
+                                map.put(word[k], 1);
+                                words.add(word[k]);
+                            } else {
+                                map.put(word[k], frequency + 1);
+                            }
                         }
                     }
                 }
-            }
+                
         }
 
         //goal is to find the most frequent words
@@ -124,20 +123,74 @@ public class DatabaseProcessing {
         return result;
     }
     //main method for testing
+    
     public static void main(String[] args) throws Exception {
         DatabaseProcessing db = new DatabaseProcessing();
+
+        //init bst and hashmap
+        System.out.println("--- init ---");
+        // loadData + getInfo
         db.loadData("people.txt");
-        ArrayList<PeopleRecord> results = db.search("James", "Miller");
-        for (PeopleRecord record : results) {
-            System.out.println(record.getName() + " " + record.getSurname());
+        int[] info = db.bst.getInfo();
+        System.out.println("Nodes: " + info[0] + " = 500?, height: " + info[1]);
+
+        // search for several cases and check the size of the returned arraylist
+        System.out.println("\n--- search ---");
+        System.out.println("James Butt: " + db.search("James", "Butt").size() + " = 1?");
+        System.out.println("Minna Amigon: " + db.search("Mina", "Amigon").size() + " = 1?");
+        System.out.println("John Doe: " + db.search("John", "Doe").size() + " = 0?");
+
+        // Sort records and print top 5
+        System.out.println("\n--- sort ---");
+        ArrayList<PeopleRecord> sr = db.sort();
+        for (int i = 0; i < 5; i++) {
+            System.out.println(sr.get(i).getName() + " " + sr.get(i).getSurname());
+        }
+        boolean ok = sr.size() == 500;
+        for (int i = 1; i < sr.size(); i++) {
+            if (sr.get(i - 1).getName().compareTo(sr.get(i).getName()) > 0) {
+                ok = false;
+            }
+        }
+        System.out.println("500 records in alphabetical order: " + ok);
+
+        // getMostFrequentWords + exception
+        System.out.println("\n--- getMostFrequentWords(10, 4) ---");
+        System.out.println(db.getMostFrequentWords(10, 4));
+        
+        try {
+            db.getMostFrequentWords(10, 2);
+            System.out.println("ShortLengthException thrown: false");
+        } catch (ShortLengthException e) {
+            System.out.println("ShortLengthException thrown: true (" + e.getMessage() + ")");
         }
 
-        //repeatedly remove items in sorted order
-        while(!heap.isEmpty()){
-            sortedRecords.add(heap.remove());
+        // MyHashmap tests
+        System.out.println("\n--- MyHashmap ---");
+        MyHashMap<String, Integer> map = new MyHashMap<>();
+        for (int i = 0; i < 100; i++) {
+            map.put("key" + i, i);  
+        }
+        map.put("key5", 555);
+        map.delete("key3");
+        System.out.println("get(key49) = " + map.get("key49") + " = 49?");
+        System.out.println("get(key5) = " + map.get("key5") + " = 555?");
+        System.out.println("search(key3) after delete = " + map.search("key3") + " = false?");
+        System.out.println("size = " + map.size() + " = 99?");
+
+        // bonus: sort by birthday + comparatore
+        System.out.println("\n--- bonus: 3 oldest people ---");
+        MyHeap byAge = new MyHeap(PeopleRecord.BY_BIRTHDAY);
+        for (PeopleRecord p : sr) {
+            byAge.insert(p);
+        }
+        for (int i = 0; i < 3; i++) {
+            PeopleRecord p = byAge.remove();
+            System.out.println(p.getName() + " " + p.getSurname() + " " + p.getBirthday());
         }
 
-        return sortedRecords;
+        // bonus: draw the top 3 levels of the BST
+        System.out.println("\n--- bonus: BST top levels (print from left to right) ---");
+        db.bst.printTree(3);
     }
-}
 }

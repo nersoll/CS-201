@@ -5,8 +5,8 @@ To handle the deletion properly we will use the lazy deletion technique
 and found it quite helpful to implement it here
 Basically, it just labeling the removed element as deleted, so that the probing 
 can still work for other elements
-lowky it is crucial for the quadratic probing, so I don't know
-why in our Compsci course this approach wasn't handled properly.
+I will probably recommend for the future classes
+to make an emphasis on this material because it is crucial for the quadratic probing
  */
 class MyHashMap<K, V>{
     
