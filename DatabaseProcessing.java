@@ -10,14 +10,14 @@ public class DatabaseProcessing {
         bst = new MyBST();
     }
     //reading data from a file and inserting it into the BST
-    public void loadDataFromFile(String filename) throws Exception {
+    public void loadData(String fileName) throws Exception {
        File file = new File(fileName);
        Scanner input = new Scanner(file);
        while(input.hasNextLine()){
         String line = input.nextLine();
         String[] dataNum = line.split(";", -1);
         
-        if(data.length != 13){
+        if(dataNum.length != 13){
             continue;
         }
         //creating a new PeopleRecord object and inserting it into the BST
@@ -31,5 +31,9 @@ public class DatabaseProcessing {
        }
        //closing Scanner for memory saving
        input.close();
+    }
+    //searching for a record in the BST
+    public ArrayList<PeopleRecord> search(String name, String surname) {
+        return bst.search(name, surname);
     }
 }  
