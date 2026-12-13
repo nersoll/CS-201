@@ -106,9 +106,23 @@ public class DatabaseProcessing {
         //goal is to find the most frequent words
         //we need to select the top count words and their frequencies
 
+        for(int i = 0; i < count && !words.isEmpty(); i++){
+            int maxIndex = 0;
+
+            for(int j = 1; j < words.size(); j++){
+                if(map.get(words.get(j)) > map.get(words.get(maxIndex))){
+                    maxIndex = j;
+                }
+            }
+
+            String topWord = words.get(maxIndex);
+            result.add(topWord + ": " + map.get(topWord));
+            words.remove(maxIndex);
+        }
+
         return result;
     }
-    //this one supposed to be the main method but it is not working for some reason
+    //main method for testing
     public static void main(String[] args) throws Exception {
         DatabaseProcessing db = new DatabaseProcessing();
         db.loadData("people.txt");
