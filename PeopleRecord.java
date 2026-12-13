@@ -12,6 +12,8 @@ class PeopleRecord{
     private String email;
     private String website;
     private String birthday;
+    private String county;
+    private String phone2;
     //constructor class will starts here
     PeopleRecord(String name, String surname, String work, String address, String city, String state, String phone, String email, String website){
         this.name = name;
