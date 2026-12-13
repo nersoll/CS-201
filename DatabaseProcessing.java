@@ -37,7 +37,7 @@ public class DatabaseProcessing {
         return bst.search(name, surname);
     }
 
-    //Reference: L5-5 Heap, PriorityQueue, slide 28
+    //heap sort
     public ArrayList<PeopleRecord> sort(){
         ArrayList<PeopleRecord> records = bst.getAllRecords();
         ArrayList<PeopleRecord> sortedRecords = new ArrayList<>();
@@ -55,5 +55,14 @@ public class DatabaseProcessing {
         }
 
         return sortedRecords;
+    }
+
+    public static void main(String[] args) throws Exception {
+        DatabaseProcessing db = new DatabaseProcessing();
+        db.loadData("people.txt");
+        ArrayList<PeopleRecord> results = db.search("James", "Miller");
+        for (PeopleRecord record : results) {
+            System.out.println(record.getName() + " " + record.getSurname());
+        }
     }
 }
