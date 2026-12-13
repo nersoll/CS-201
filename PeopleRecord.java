@@ -12,8 +12,15 @@ class PeopleRecord{
     private String email;
     private String website;
     private String birthday;
+    private String county;
+    private String phone2;
+
+
+    //left and right child
+    PeopleRecord left;
+    PeopleRecord right;
     //constructor class will starts here
-    PeopleRecord(String name, String surname, String work, String address, String city, String state, String phone, String email, String website){
+    PeopleRecord(String name, String surname, String work, String address, String city, String county, String state, String zip, String phone, String phone2, String email, String website, String birthday){
         this.name = name;
         this.surname = surname;
         this.work = work;
@@ -25,7 +32,9 @@ class PeopleRecord{
         this.email = email;
         this.website = website;
         this.birthday = birthday;  
-    }
+        this.phone2 = phone2;
+        this.county = county;
+    }   
     class PeopleRecordComparator implements Comparator<PeopleRecord>{
         @Override    
         public int compare(PeopleRecord p1, PeopleRecord p2){
@@ -59,6 +68,18 @@ class PeopleRecord{
     }
     public String getWebsite(){
         return website;
+    }
+    public String getCounty(){
+    return county;
+    }
+    public String getZip(){
+        return zip;
+    }
+    public String getPhone2(){
+        return phone2;
+    }
+    public String getBirthday(){
+        return birthday;
     }
 
     //compareTo method will starts here
