@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 class MyHashmap<PeopleRecord> {
     private ArrayList<PeopleRecord> data = new ArrayList<>();
 

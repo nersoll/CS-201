@@ -26,11 +26,11 @@ class PeopleRecord{
         this.website = website;
         this.birthday = birthday;  
     }
-class PeopleRecordComparator implements Comparator<PeopleRecord>{
-    @Override    
-    public int compare(PeopleRecord p1, PeopleRecord p2){
-            return p1.compareTo(p2);
-        }
+    class PeopleRecordComparator implements Comparator<PeopleRecord>{
+        @Override    
+        public int compare(PeopleRecord p1, PeopleRecord p2){
+                return p1.compareTo(p2);
+            }
     }
     //getters class will starts here 
     public String getName(){

@@ -17,12 +17,15 @@ public class DatabaseProcessing {
         String line = input.nextLine();
         String[] dataNum = line.split(";", -1);
         
-        if(data.lemgth != 13){
+        if(data.length != 13){
             continue;
         }
         //creating a new PeopleRecord object and inserting it into the BST
         PeopleRecord record = new PeopleRecord(
-dataNum[0], dataNum[1], dataNum[2], dataNum[3], dataNum[4], dataNum[5], dataNum[6], dataNum[7], dataNum[8], dataNum[9], dataNum[10], dataNum[11], dataNum[12]
+            dataNum[0], dataNum[1], dataNum[2], 
+            dataNum[3], dataNum[4], dataNum[5], 
+            dataNum[6], dataNum[7], dataNum[8], 
+            dataNum[9], dataNum[10], dataNum[11], dataNum[12]
         );
         bst.insert(record);
        }
