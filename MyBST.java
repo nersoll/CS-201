@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 class MyBST {
-    
+
     //BST root word 
     private PeopleRecord firstWord;
 
@@ -13,7 +13,7 @@ class MyBST {
 
     //insert method will starts here
     public void insert(PeopleRecord record){
-        
+
         if(firstWord == null){
             firstWord = record;
         } else {
@@ -33,7 +33,7 @@ class MyBST {
                 insertRec(currNode.left, key); //if not then call insertRec one more time 
             }
 
-            
+
             //if not then call insertRec one more time 
         } else {
             //check if the right node is null
@@ -53,7 +53,7 @@ class MyBST {
         return found;
     }
     private void searchRec(PeopleRecord currNode, String name, String surname, ArrayList<PeopleRecord> found){
-        
+
         if(currNode == null){//to stop the program from crashing if the name is not found
             return;
         }
@@ -119,4 +119,22 @@ private void inOrder(PeopleRecord currNode, ArrayList<PeopleRecord> records){
     records.add(currNode);
     inOrder(currNode.right, records);
 }
+    //BONUS: used overloading to print the tree sideways
+    //used small version without depth argument to call it easier
+    public void printTree(int mDep){
+        printTree(firstWord, 0, mDep);
+    }
+
+    //if we want to see layers starting not only from 0
+    //used recursion to go through layer by layer, for 
+    // each reqursion prints one node, it goes by inorder traversal 
+    private void printTree(PeopleRecord node, int dep, int mDep){
+        if(node == null || dep > mDep){
+            return;
+        }
+        printTree(node.right, dep + 1, mDep);
+        System.out.println("      ".repeat(dep) + "[" + node.getName() + " " + node.getSurname() + "]");
+        printTree(node.left, dep + 1, mDep);
+    }
 }
+

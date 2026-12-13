@@ -16,7 +16,7 @@ public class DatabaseProcessing {
        while(input.hasNextLine()){
         String line = input.nextLine();
         String[] dataNum = line.split(";", -1);
-        
+
         if(dataNum.length != 13){
             continue;
         }
@@ -37,12 +37,23 @@ public class DatabaseProcessing {
         return bst.search(name, surname);
     }
 
-    public static void main(String[] args) throws Exception {
-        DatabaseProcessing db = new DatabaseProcessing();
-        db.loadData("people.txt");
-        ArrayList<PeopleRecord> results = db.search("James", "Miller");
-        for (PeopleRecord record : results) {
-            System.out.println(record.getName() + " " + record.getSurname());
+    //Reference: L5-5 Heap, PriorityQueue, slide 28
+    public ArrayList<PeopleRecord> sort(){
+        ArrayList<PeopleRecord> records = bst.getAllRecords();
+        ArrayList<PeopleRecord> sortedRecords = new ArrayList<>();
+
+        MyHeap heap = new MyHeap();
+
+        //insert all unordered items into the heap
+        for(int i = 0; i < records.size(); i++){
+            heap.insert(records.get(i));
         }
+
+        //repeatedly remove items in sorted order
+        while(!heap.isEmpty()){
+            sortedRecords.add(heap.remove());
+        }
+
+        return sortedRecords;
     }
-}  
+}
