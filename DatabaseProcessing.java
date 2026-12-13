@@ -36,4 +36,13 @@ public class DatabaseProcessing {
     public ArrayList<PeopleRecord> search(String name, String surname) {
         return bst.search(name, surname);
     }
+
+    public static void main(String[] args) throws Exception {
+        DatabaseProcessing db = new DatabaseProcessing();
+        db.loadData("people.txt");
+        ArrayList<PeopleRecord> results = db.search("James", "Miller");
+        for (PeopleRecord record : results) {
+            System.out.println(record.getName() + " " + record.getSurname());
+        }
+    }
 }  
